@@ -1,58 +1,382 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080808">
-  <meta name="description" content="Download FF TOURNAMENT APK. Developed by MURAD-XD.">
-  <title>FF TOURNAMENT | Official APK</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap');
-    *{box-sizing:border-box;margin:0;padding:0}
-    :root{--gold:#f6c453;--gold2:#ffdf8a;--bg:#070707}
-    body{min-height:100vh;background:radial-gradient(ellipse at 50% 5%,#38270b 0%,#15100a 28%,#070707 65%);color:#fff;font-family:Poppins, sans-serif;display:flex;align-items:center;justify-content:center;padding:24px;overflow-x:hidden}
-    body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(120deg,transparent 35%,#f6c4530b 50%,transparent 65%);background-size:220% 100%;animation:shine 8s linear infinite}
-    @keyframes shine{to{background-position:-220% 0}}
-    .card{width:min(100%,480px);text-align:center;padding:38px 25px 30px;border:1px solid #d6a83d66;border-radius:28px;background:linear-gradient(155deg,#17130d 0%,#0b0b0b 55%,#171109 100%);box-shadow:0 0 45px #e8ad3030,inset 0 0 25px #f6c4530b;position:relative}
-    .crown{font-size:38px;filter:drop-shadow(0 0 12px #f6c453);animation:bob 2.4s ease-in-out infinite}
-    @keyframes bob{50%{transform:translateY(-7px)}}
-    .logo{width:112px;height:112px;margin:14px auto 20px;border-radius:25px;border:2px solid var(--gold);background:linear-gradient(145deg,#33230a,#090909);display:grid;place-items:center;box-shadow:0 0 25px #f6c45355;overflow:hidden}
-    .logo img{width:100%;height:100%;object-fit:cover;display:block}
-    h1{font-family:Orbitron,sans-serif;font-size:clamp(25px,7vw,35px);font-weight:900;letter-spacing:1.5px;color:var(--gold2);text-shadow:0 0 12px #f6c453aa;animation:pulse 2.8s ease-in-out infinite}
-    @keyframes pulse{50%{text-shadow:0 0 22px #ffc94d,0 0 38px #d58b17}}
-    .sub{margin-top:10px;color:#d7c8a7;font-size:13px;letter-spacing:2.5px;text-transform:uppercase}
-    .line{height:1px;background:linear-gradient(90deg,transparent,#c99b3c,transparent);margin:25px 0}
-    .version{display:inline-block;padding:7px 15px;border:1px solid #b98b2e;border-radius:30px;color:#f7d98b;font-size:12px;letter-spacing:1px;margin-bottom:18px;background:#c18a1b16}
-    .info{display:flex;justify-content:space-between;gap:12px;color:#bcb3a2;font-size:13px;margin:9px 3px}
-    .info strong{color:#fff}
-    .download{display:block;margin:27px auto 15px;padding:17px 20px;border-radius:14px;background:linear-gradient(100deg,#a86e12,#ffdf83,#c58a22);color:#171006;text-decoration:none;font-family:Orbitron,sans-serif;font-weight:900;letter-spacing:1.3px;font-size:15px;box-shadow:0 0 22px #e9ae3d55;transition:.25s}
-    .download:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 0 32px #f6c45399}
-    .safe{font-size:11px;color:#9c927e}
-    .checksum{margin-top:22px;text-align:left;padding:13px;border-radius:12px;background:#ffffff08;border:1px solid #ffffff15}
-    .checksum b{display:block;color:#e8c879;font-size:11px;margin-bottom:7px;letter-spacing:1px}
-    .checksum code{display:block;color:#aaa18f;font-size:10px;line-height:1.6;overflow-wrap:anywhere}
-    footer{margin-top:25px;color:#8f846e;font-size:11px;letter-spacing:1.5px}
-    footer strong{color:var(--gold2);font-family:Orbitron,sans-serif}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080810">
+
+<title>FF TOURNAMENT | Official APK</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+    overflow-x: hidden;
+    background:
+    radial-gradient(circle at 50% 0%, #36210d 0%, transparent 45%),
+    radial-gradient(circle at 0% 100%, #17102e 0%, transparent 40%),
+    #07070b;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Background Effects */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+    linear-gradient(#ffffff08 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+    background-size: 35px 35px;
+    pointer-events: none;
+    mask-image: linear-gradient(to bottom, black, transparent);
+}
+
+.glow {
+    position: fixed;
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    filter: blur(100px);
+    background: #ffae2b;
+    opacity: .12;
+    top: 10%;
+    left: -100px;
+}
+
+/* Main Card */
+
+.card {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    padding: 35px 24px 27px;
+    text-align: center;
+    border-radius: 27px;
+    background: linear-gradient(145deg,
+    #1c1920, #0b0a0e 55%, #17120a);
+    border: 1px solid #d9a94470;
+    box-shadow:
+    0 0 25px #e6a52a20,
+    0 0 70px #000,
+    inset 0 0 30px #ffffff05;
+    overflow: hidden;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 2px;
+    background: linear-gradient(90deg,
+    transparent, #ffe6a0, transparent);
+    animation: scan 4s infinite;
+}
+
+@keyframes scan {
+    100% { left: 150%; }
+}
+
+/* Logo */
+
+.logo-box {
+    width: 145px;
+    height: 145px;
+    margin: 0 auto 24px;
+    padding: 5px;
+    border-radius: 28px;
+    background: linear-gradient(135deg,
+    #fff0a9, #a66b15, #ffe6a0);
+    box-shadow: 0 0 25px #ffc34b55;
+    animation: float 3s ease-in-out infinite;
+}
+
+.logo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 23px;
+    background: #111;
+}
+
+@keyframes float {
+    50% { transform: translateY(-9px); }
+}
+
+/* Heading */
+
+h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(22px, 6vw, 31px);
+    font-weight: 900;
+    letter-spacing: 1px;
+    background: linear-gradient(
+    90deg, #fff2b7, #ffbb36, #fff5c9);
+    background-size: 200%;
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+    animation: gold 3s linear infinite;
+}
+
+@keyframes gold {
+    to { background-position: 200%; }
+}
+
+.sub {
+    margin-top: 10px;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #c4b28e;
+}
+
+/* Status */
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 22px;
+    padding: 8px 17px;
+    border: 1px solid #35dc9860;
+    border-radius: 30px;
+    background: #12b87912;
+    color: #58efad;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #45ffac;
+    box-shadow: 0 0 10px #45ffac;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: .3; }
+}
+
+.line {
+    height: 1px;
+    margin: 25px 0;
+    background: linear-gradient(
+    90deg, transparent, #e7b44d, transparent);
+}
+
+/* Version */
+
+.version {
+    display: inline-block;
+    padding: 9px 19px;
+    border-radius: 9px;
+    background: linear-gradient(135deg,
+    #3d2b11, #201708);
+    border: 1px solid #d6a13d80;
+    color: #ffdc8b;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+/* Information */
+
+.info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 12px;
+    margin: 9px 0;
+    border: 1px solid #ffffff0c;
+    border-radius: 10px;
+    background: #ffffff06;
+    font-size: 12px;
+    color: #a9a5a0;
+}
+
+.info strong {
+    color: #f8e6bd;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Download Button */
+
+.download {
+    position: relative;
+    display: block;
+    width: 100%;
+    margin-top: 27px;
+    padding: 17px 12px;
+    overflow: hidden;
+    border-radius: 13px;
+    text-decoration: none;
+    color: #171006;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    background: linear-gradient(
+    100deg, #a96b0c, #ffe9a4, #d99c2e);
+    background-size: 200%;
+    box-shadow: 0 0 25px #e9ae3d55;
+    transition: .3s;
+    animation: buttonGlow 3s infinite;
+}
+
+.download:hover {
+    transform: translateY(-4px) scale(1.02);
+    background-position: right;
+    box-shadow: 0 0 35px #ffc94d99;
+}
+
+@keyframes buttonGlow {
+    50% { box-shadow: 0 0 35px #ffc94d88; }
+}
+
+.note {
+    margin-top: 13px;
+    font-size: 10px;
+    color: #948b7b;
+    letter-spacing: 1px;
+}
+
+/* Developer */
+
+.developer {
+    margin-top: 33px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    background: linear-gradient(
+    90deg,
+    #ff0055,
+    #ffae00,
+    #00ffcc,
+    #00aaff,
+    #d500ff,
+    #ff0055
+    );
+    background-size: 300% auto;
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+    animation: rainbow 4s linear infinite;
+    filter: drop-shadow(0 0 8px #ff00aa66);
+}
+
+@keyframes rainbow {
+    to { background-position: 300% center; }
+}
+
+.footer {
+    margin-top: 12px;
+    color: #817967;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.copyright {
+    margin-top: 23px;
+    color: #59534a;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+@media(max-width:380px) {
+    .card { padding: 28px 17px 23px; }
+    .logo-box { width: 120px; height: 120px; }
+    .developer { font-size: 13px; }
+}
+</style>
 </head>
+
 <body>
-  <main class="card">
-    <div class="crown">👑</div>
-    <div class="logo"><img src="logo.png" alt="FF TOURNAMENT Logo"></div>
-    <h1>FF TOURNAMENT</h1>
-    <p class="sub">Official APK Download</p>
-    <div class="line"></div>
-    <span class="version">LATEST VERSION · V1.0</span>
-    <div class="info"><span>Application</span><strong>FF TOURNAMENT</strong></div>
-    <div class="info"><span>File size</span><strong>28.6 MB</strong></div>
-    <div class="info"><span>Release</span><strong>V1.0</strong></div>
-    <a class="download" href="https://github.com/ALONE-MURAD/fftournament.xd/releases/download/V1.0/ARENA-FF-TOUR-debug.apk">⬇ DOWNLOAD APK</a>
-    <p class="safe">You will be redirected to the official GitHub release download.</p>
-    <div class="checksum">
-      <b>SHA-256 CHECKSUM</b>
-      <code>f1aa24ddd1255ccc77da01e24b71a069d73229ffdbb3412b2899ac81d7062f1b</code>
+
+<div class="glow"></div>
+
+<div class="card">
+
+    <div class="logo-box">
+        <img class="logo"
+        src="file_0000000062dc81fabca5f5f7cf63ad13.png"
+        alt="FF TOURNAMENT Logo">
     </div>
-    <footer>DEVELOPER <strong> MURAD-XD </strong></footer>
-  </main>
+
+    <h1>FF TOURNAMENT</h1>
+
+    <p class="sub">OFFICIAL APK DOWNLOAD</p>
+
+    <div class="status">
+        <span class="dot"></span>
+        OFFICIAL DOWNLOAD AVAILABLE
+    </div>
+
+    <div class="line"></div>
+
+    <div class="version">
+        ✦ LATEST VERSION · V1.0 ✦
+    </div>
+
+    <div class="info">
+        <span>Application</span>
+        <strong>FF TOURNAMENT</strong>
+    </div>
+
+    <div class="info">
+        <span>File Size</span>
+        <strong>28.6 MB</strong>
+    </div>
+
+    <div class="info">
+        <span>Release</span>
+        <strong>V1.0</strong>
+    </div>
+
+    <a class="download"
+    href="https://github.com/ALONE-MURAD/fftournament.xd/releases/download/V1.0/ARENA-FF-TOUR-debug.apk">
+        ⬇ DOWNLOAD APK
+    </a>
+
+    <p class="note">
+        OFFICIAL APK · GITHUB RELEASE
+    </p>
+
+    <div class="line"></div>
+
+    <div class="developer">
+        DEVELOPER &gt; MURAD-XD
+    </div>
+
+    <p class="footer">
+        DREAM · CODE · CREATE
+    </p>
+
+    <p class="copyright">
+        © 2026 FF TOURNAMENT · ALL RIGHTS RESERVED
+    </p>
+
+</div>
+
 </body>
 </html>
