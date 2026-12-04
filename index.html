@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080808" />
+  <meta name="description" content="FF TOURNAMENT — Premium APK Download" />
+  <title>FF TOURNAMENT | VIP Download</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --gold:#f6d77a; --gold2:#b8872c; --bg:#070707; --muted:#b9b2a2; }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; min-height:100vh; color:#fff; font-family:'Rajdhani',sans-serif;
+      background:
+        radial-gradient(ellipse at 50% 12%, rgba(190,139,43,.22), transparent 42%),
+        radial-gradient(ellipse at 50% 100%, rgba(116,74,14,.13), transparent 45%),
+        linear-gradient(145deg,#050505,#11100d 55%,#050505);
+      display:grid; place-items:center; overflow-x:hidden; padding:28px 16px;
+    }
+    .glow { position:fixed; width:340px; height:340px; border-radius:50%; filter:blur(90px); opacity:.12; pointer-events:none; background:#eab94f; animation: drift 8s ease-in-out infinite alternate; }
+    .glow.one { top:-170px; left:-120px; } .glow.two { right:-170px; bottom:-180px; animation-delay:-4s; }
+    @keyframes drift { to { transform:translate(55px,35px) scale(1.25); opacity:.22; } }
+    .card {
+      width:min(100%,460px); position:relative; text-align:center; padding:38px 25px 30px;
+      border:1px solid rgba(246,215,122,.48); border-radius:26px;
+      background:linear-gradient(160deg,rgba(31,27,18,.96),rgba(8,8,8,.98) 55%);
+      box-shadow:0 0 0 5px rgba(246,215,122,.035),0 22px 75px rgba(0,0,0,.75),0 0 42px rgba(198,145,48,.12);
+      overflow:hidden;
+    }
+    .card:before { content:""; position:absolute; inset:0; border-radius:26px; padding:1px; background:linear-gradient(130deg,transparent 8%,#f6d77a 42%,transparent 70%); -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none; opacity:.6; }
+    .topline { color:var(--gold); font:700 10px 'Orbitron',sans-serif; letter-spacing:4px; text-transform:uppercase; }
+    .logo {
+      width:112px; height:112px; margin:24px auto 18px; border-radius:28px;
+      display:grid; place-items:center; border:1px solid rgba(246,215,122,.75);
+      background:linear-gradient(145deg,#282114,#090909); box-shadow:0 0 28px rgba(246,190,70,.22),inset 0 0 22px rgba(246,190,70,.12);
+      font:900 35px 'Orbitron',sans-serif; color:var(--gold); text-shadow:0 0 18px rgba(246,215,122,.65);
+      animation: logoPulse 3s ease-in-out infinite;
+    }
+    @keyframes logoPulse { 50% { transform:translateY(-5px); box-shadow:0 0 42px rgba(246,190,70,.38),inset 0 0 25px rgba(246,190,70,.18); } }
+    h1 {
+      margin:0; font:900 clamp(27px,7vw,39px) 'Orbitron',sans-serif; letter-spacing:2px;
+      background:linear-gradient(90deg,#fff1bd,#d5a33e,#fff0b0,#b98227);
+      background-size:220% auto; color:transparent; background-clip:text; -webkit-background-clip:text;
+      animation: shine 4s linear infinite;
+      text-shadow:0 0 25px rgba(221,174,77,.13);
+    }
+    @keyframes shine { to { background-position:220% center; } }
+    .subtitle { margin:12px 0 24px; color:#d2c7ad; font-size:17px; letter-spacing:2px; }
+    .line { height:1px; width:75%; margin:0 auto 23px; background:linear-gradient(90deg,transparent,var(--gold2),var(--gold),var(--gold2),transparent); }
+    .info { display:flex; justify-content:center; gap:9px; flex-wrap:wrap; margin-bottom:25px; }
+    .pill { border:1px solid rgba(246,215,122,.28); border-radius:30px; padding:7px 13px; color:#e9d8aa; font-size:13px; letter-spacing:1px; background:rgba(255,255,255,.025); }
+    .download {
+      display:flex; align-items:center; justify-content:center; gap:12px; width:100%; padding:17px 20px;
+      border-radius:13px; color:#171107; text-decoration:none; font:900 16px 'Orbitron',sans-serif; letter-spacing:1.5px;
+      background:linear-gradient(100deg,#b98227,#ffe8a0,#d3a13b); background-size:200% auto;
+      box-shadow:0 8px 28px rgba(194,143,44,.24); transition:.25s ease; animation: buttonShine 4s linear infinite;
+    }
+    @keyframes buttonShine { to { background-position:200% center; } }
+    .download:hover { transform:translateY(-3px); box-shadow:0 12px 36px rgba(224,176,76,.4); }
+    .download svg { width:21px; height:21px; }
+    .note { color:#a9a08e; font-size:13px; margin:14px 0 0; }
+    .developer { margin-top:29px; color:#a99a78; font:700 11px 'Orbitron',sans-serif; letter-spacing:3px; }
+    .developer span { display:inline-block; margin-top:8px; color:#f4d47d; font-size:15px; letter-spacing:2px; text-shadow:0 0 14px rgba(246,215,122,.45); animation: devGlow 2s ease-in-out infinite alternate; }
+    @keyframes devGlow { to { text-shadow:0 0 22px rgba(246,215,122,.9); color:#fff0b5; } }
+    .footer { margin-top:18px; color:#665f50; font-size:11px; letter-spacing:1.5px; }
+  </style>
+</head>
+<body>
+  <div class="glow one"></div><div class="glow two"></div>
+  <main class="card">
+    <div class="topline">✦ Premium Gaming Experience ✦</div>
+    <div class="logo">FF</div>
+    <h1>FF TOURNAMENT</h1>
+    <p class="subtitle">NEXT LEVEL • PLAY • WIN</p>
+    <div class="line"></div>
+    <div class="info">
+      <span class="pill">⚡ FAST DOWNLOAD</span>
+      <span class="pill">✦ VIP EDITION</span>
+      <span class="pill">✓ OFFICIAL APP</span>
+    </div>
+    <a class="download" href="app.apk" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M5 17v3h14v-3"/></svg>
+      DOWNLOAD APK
+    </a>
+    <p class="note">Tap the button above to download the latest version.</p>
+    <div class="developer">DEVELOPED BY <br><span>✦ MURAD-XD ✦</span></div>
+    <div class="footer">© 2026 FF TOURNAMENT • ALL RIGHTS RESERVED</div>
+  </main>
+</body>
+</html>
