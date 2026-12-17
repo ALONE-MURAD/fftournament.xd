@@ -1,79 +1,58 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#070713">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="google-site-verification" content="W6a0PJoonULhgkPUymldPhJBGOa6AlUqXZQQPzjueog">
-<title>ARENA FF TOUR BD</title>
-<meta name="description" content="ARENA FF TOUR BD — Free Fire tournaments, player profiles, wallet, verified match history and messages.">
-<link rel="canonical" href="https://arena-ff-tour-bd.pages.dev/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="icon" type="image/png" href="assets/arena-logo.png">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Download FF TOURNAMENT APK. Developed by MURAD-XD.">
+  <title>FF TOURNAMENT | Official APK</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap');
+    *{box-sizing:border-box;margin:0;padding:0}
+    :root{--gold:#f6c453;--gold2:#ffdf8a;--bg:#070707}
+    body{min-height:100vh;background:radial-gradient(ellipse at 50% 5%,#38270b 0%,#15100a 28%,#070707 65%);color:#fff;font-family:Poppins, sans-serif;display:flex;align-items:center;justify-content:center;padding:24px;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(120deg,transparent 35%,#f6c4530b 50%,transparent 65%);background-size:220% 100%;animation:shine 8s linear infinite}
+    @keyframes shine{to{background-position:-220% 0}}
+    .card{width:min(100%,480px);text-align:center;padding:38px 25px 30px;border:1px solid #d6a83d66;border-radius:28px;background:linear-gradient(155deg,#17130d 0%,#0b0b0b 55%,#171109 100%);box-shadow:0 0 45px #e8ad3030,inset 0 0 25px #f6c4530b;position:relative}
+    .crown{font-size:38px;filter:drop-shadow(0 0 12px #f6c453);animation:bob 2.4s ease-in-out infinite}
+    @keyframes bob{50%{transform:translateY(-7px)}}
+    .logo{width:112px;height:112px;margin:14px auto 20px;border-radius:25px;border:2px solid var(--gold);background:linear-gradient(145deg,#33230a,#090909);display:grid;place-items:center;box-shadow:0 0 25px #f6c45355;overflow:hidden}
+    .logo span{font-family:Orbitron,sans-serif;font-size:28px;font-weight:900;line-height:1;color:var(--gold2);text-shadow:0 0 15px #f6c453}
+    h1{font-family:Orbitron,sans-serif;font-size:clamp(25px,7vw,35px);font-weight:900;letter-spacing:1.5px;color:var(--gold2);text-shadow:0 0 12px #f6c453aa;animation:pulse 2.8s ease-in-out infinite}
+    @keyframes pulse{50%{text-shadow:0 0 22px #ffc94d,0 0 38px #d58b17}}
+    .sub{margin-top:10px;color:#d7c8a7;font-size:13px;letter-spacing:2.5px;text-transform:uppercase}
+    .line{height:1px;background:linear-gradient(90deg,transparent,#c99b3c,transparent);margin:25px 0}
+    .version{display:inline-block;padding:7px 15px;border:1px solid #b98b2e;border-radius:30px;color:#f7d98b;font-size:12px;letter-spacing:1px;margin-bottom:18px;background:#c18a1b16}
+    .info{display:flex;justify-content:space-between;gap:12px;color:#bcb3a2;font-size:13px;margin:9px 3px}
+    .info strong{color:#fff}
+    .download{display:block;margin:27px auto 15px;padding:17px 20px;border-radius:14px;background:linear-gradient(100deg,#a86e12,#ffdf83,#c58a22);color:#171006;text-decoration:none;font-family:Orbitron,sans-serif;font-weight:900;letter-spacing:1.3px;font-size:15px;box-shadow:0 0 22px #e9ae3d55;transition:.25s}
+    .download:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 0 32px #f6c45399}
+    .safe{font-size:11px;color:#9c927e}
+    .checksum{margin-top:22px;text-align:left;padding:13px;border-radius:12px;background:#ffffff08;border:1px solid #ffffff15}
+    .checksum b{display:block;color:#e8c879;font-size:11px;margin-bottom:7px;letter-spacing:1px}
+    .checksum code{display:block;color:#aaa18f;font-size:10px;line-height:1.6;overflow-wrap:anywhere}
+    footer{margin-top:25px;color:#8f846e;font-size:11px;letter-spacing:1.5px}
+    footer strong{color:var(--gold2);font-family:Orbitron,sans-serif}
+  </style>
 </head>
 <body>
-<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
-<header id="appTopbar" class="app-topbar hidden">
-  <a class="brand" id="brandHome" href="#" aria-label="ARENA FF TOUR home"><img src="assets/arena-logo.png" alt="ARENA FF TOUR official logo"><span><b id="brandTitle">ARENA FF TOUR</b><small>BD · COMPETITIVE ARENA</small></span></a>
-  <div class="top-actions"><span id="connection" class="connection"><i></i> CONNECTING</span><button id="userMenuBtn" class="avatar-btn" aria-label="Account"><img id="topAvatar" src="assets/arena-logo.png" alt=""></button><button id="moreMenuBtn" class="more-trigger" aria-label="More options" aria-expanded="false"><span></span><span></span><span></span></button></div>
-  <div id="moreMenu" class="more-menu hidden">
-    <button data-go="notifications"><span class="menu-icon green">♢</span><span>Notifications <small id="menuNotifCount"></small></span></button>
-    <button data-go="inbox"><span class="menu-icon green">✉</span><span>Contact with friends</span></button>
-    <a id="telegramLink" class="hidden" href="#" target="_blank" rel="noopener"><span class="menu-icon gold">➤</span><span>Join our Telegram group</span></a>
-    <a id="whatsappLink" class="hidden" href="#" target="_blank" rel="noopener"><span class="menu-icon gold">◉</span><span>Join our WhatsApp group</span></a>
-    <button id="openPrivacy"><span class="menu-icon green">◇</span><span>Privacy & Policy</span></button>
-    <button id="openAbout"><span class="menu-icon green">ⓘ</span><span>About</span></button>
-    <button id="staffPortalMenu" class="hidden" data-go="operations"><span class="menu-icon purple">✥</span><span>Staff Portal</span></button>
-    <div class="menu-divider"></div><button id="logoutBtn" class="menu-logout"><span class="menu-icon red">↪</span><span>Sign out</span></button>
-  </div>
-</header>
-
-<main id="appShell" class="shell">
-  <section id="welcome" class="auth-screen">
-    <div class="auth-logo-wrap"><img class="auth-logo" src="assets/arena-logo.png" alt="ARENA FF TOUR official app logo"></div>
-    <div class="auth-copy"><span class="eyebrow">WELCOME TO</span><h1>ARENA FF TOUR</h1><p>Join tournaments, compete with players, track your performance and win rewards. Your gaming journey starts here.</p></div>
-    <button id="googleLogin" class="google-login"><span class="google-g">G</span><span>SIGN IN WITH GOOGLE</span><span class="login-arrow">↗</span></button>
-    <p class="auth-footnote">Secure sign-in · Your Android player account is shared with this Web App.</p>
-    <div id="authError" class="auth-error hidden"></div>
-  </section>
-
-  <section id="workspace" class="workspace hidden">
-    <aside class="sidebar">
-      <div class="side-user"><img id="sideAvatar" src="assets/arena-logo.png" alt=""><div><b id="sideName">Arena Player</b><small id="sideRole">PLAYER ACCOUNT</small></div></div>
-      <nav id="mainNav">
-        <button class="nav-item active" data-view="overview"><span>◈</span> Arena</button>
-        <button class="nav-item" data-view="wallet"><span>◉</span> Wallet</button>
-        <button class="nav-item" data-view="history"><span>⌁</span> Matches</button>
-        <button class="nav-item messages-nav" data-view="inbox"><span>✉</span> Messages <i id="notifCount" class="nav-count hidden">0</i></button>
-        <button class="nav-item" data-view="profile"><span>◎</span> Profile</button>
-      </nav>
-      <div class="sidebar-bottom"><span class="side-status"><i></i> LIVE SYSTEM</span><small>DEVELOPED BY <b>MURAD-XD</b></small></div>
-    </aside>
-    <section class="content-wrap">
-      <div class="content-head"><div><span class="eyebrow" id="viewEyebrow">COMMAND CENTER</span><h2 id="viewTitle">Arena</h2></div><div class="head-meta"><span id="localDate"></span><span class="live-pill"><i></i> ONLINE</span></div></div>
-      <div id="notice" class="notice hidden"></div>
-      <div id="viewContent"></div>
-    </section>
-  </section>
-</main>
-
-<footer id="siteFooter" class="footer"><span>© 2026 ARENA FF TOUR BD</span><span>DEVELOPED BY <b>MURAD-XD</b></span><a href="https://github.com/ALONE-MURAD/xd-arena-tour/releases/download/arenafftour.live/ARENA-FF-TOUR-debug.apk" target="_blank" rel="noopener">GET ANDROID APP ↗</a></footer>
-
-<div id="downloadModal" class="modal-backdrop hidden"><section class="download-modal"><button id="closeDownload" class="modal-close" aria-label="Close">×</button><img class="modal-logo-img" src="assets/arena-logo.png" alt="ARENA FF TOUR logo"><span class="eyebrow">ANDROID EXPERIENCE</span><h2>GET THE OFFICIAL<br><em>ANDROID APP</em></h2><p>Use the Android app for the full native experience.</p><a class="btn btn-gold full" href="https://github.com/ALONE-MURAD/xd-arena-tour/releases/download/arenafftour.live/ARENA-FF-TOUR-debug.apk">⬇ DOWNLOAD APK</a><small>Official ARENA FF TOUR release</small></section></div>
-
-<div id="legalModal" class="modal-backdrop hidden"><section class="legal-modal"><span class="eyebrow">ACCOUNT ACTIVATION</span><h2>Privacy & Terms</h2><p>Review and accept the current ARENA FF TOUR Privacy Policy & Terms to continue.</p><div id="legalScroll" class="legal-scroll"><b>1. INFORMATION WE USE</b><p>When you use ARENA FF TOUR, the app may process your Google account identity (such as account email, display name and profile photo), information you enter in your profile (Free Fire UID, in-game name and phone number), tournament registrations, match results, wallet balances, deposit and withdrawal details, support requests, notifications and app messages.</p><b>2. PAYMENTS AND TRANSACTION RECORDS</b><p>The app records payment method, amount, sender or receiver number, transaction reference, review status and related proof image when you submit a deposit or withdrawal request. Payments are reviewed manually. Never share your bKash, Nagad or Rocket PIN, password, OTP or Google password in the app or in chat.</p><b>3. CHAT, PHOTOS AND PUBLIC VISIBILITY</b><p>Messages and photos sent to the Community Chat can be viewed by other eligible group members. Private Support Chat messages are available to the player and authorized Arena staff. Do not post passwords, OTPs, payment PINs or other sensitive information. Profile name and photo may appear beside your messages.</p><b>4. SERVICE PROVIDERS</b><p>The app uses Google Firebase Authentication and Firestore for account and app data, Firebase Cloud Messaging for notifications, Cloudinary for uploaded images, and a Cloudflare Worker for supported backend operations. These providers process information as needed to provide their services and under their own terms and privacy documentation.</p><b>5. HOW INFORMATION IS USED</b><p>Information is used to authenticate accounts, maintain player profiles, operate tournaments, verify entries and transactions, calculate wallet activity, deliver notifications, provide support, prevent abuse and protect the service. We do not sell personal information as a source of advertising revenue.</p><b>6. STORAGE, SECURITY AND RETENTION</b><p>We use access controls and service security features intended to protect account and tournament data. No internet service can guarantee absolute security. Records may be retained while needed for tournament operations, payment review, dispute handling, security and applicable legal obligations. Contact support to request review of an account-data concern.</p><b>7. USER RESPONSIBILITIES</b><p>Provide accurate account and game details. Keep your Google account secure. Do not cheat, exploit bugs, impersonate another player, submit false payment information, harass users, abuse chat or attempt unauthorized access. Tournament entry, room access, results and payouts are subject to verification and the published event rules.</p><b>8. FAIR PLAY, MODERATION AND ENFORCEMENT</b><p>Arena staff may review reports and transaction evidence, moderate chat, reject invalid entries, restrict accounts for suspected abuse and correct verified operational errors. Where practical, users can contact support to request clarification or dispute a decision.</p><b>9. CHANGES AND CONTACT</b><p>This policy may be updated when app features, data practices or legal requirements change. A material policy-version update may require you to review and accept the new version before continuing. For privacy questions or data concerns, contact fftournamentapk@gmail.com.</p><b>10. ACCEPTANCE</b><p>By selecting Agree & Continue, you confirm that you have read and accepted this Privacy Policy, Terms & Conditions and Tournament Rules. Your account ID, accepted policy version and server-recorded acceptance time are stored to maintain an agreement record.</p><p>Policy version: 2026-12-04-v1</p></div><label class="accept-line"><input id="acceptPolicy" type="checkbox" disabled><span id="legalAgreementHint">Scroll through the policy above to enable agreement.</span></label><button id="acceptLegal" class="btn btn-gold full" disabled>AGREE & CONTINUE</button><button id="legalSignOut" class="btn full" style="background:#ffffff12;color:var(--text)">SIGN OUT</button></section></div>
-
-<div id="joinModal" class="modal-backdrop hidden"><section class="join-modal"><button id="closeJoin" class="modal-close" aria-label="Close">×</button><span class="eyebrow">TOURNAMENT REGISTRATION</span><h2 id="joinTitle">Join Arena</h2><p id="joinMeta" class="muted"></p><form id="joinForm"><div class="field"><label>FREE FIRE UID</label><input name="freeFireUid" id="joinUid" maxlength="32" required></div><div class="field"><label>IN-GAME NAME</label><input name="freeFireIgn" id="joinIgn" maxlength="40" required></div><div id="joinTeamField" class="field hidden"><label>CHOOSE TEAM</label><select name="teamNumber"><option value="1">TEAM 1</option><option value="2">TEAM 2</option></select></div><button class="btn btn-gold full">CONFIRM JOIN</button></form></section></div>
-
-<div id="tourDetailModal" class="modal-backdrop hidden"><section class="join-modal tour-detail-modal"><button id="closeTourDetail" class="modal-close" aria-label="Close">×</button><div id="tourDetailContent"></div></section></div>
-<div id="publicProfileModal" class="modal-backdrop hidden"><section class="info-modal"><button class="modal-close" data-close="publicProfileModal">×</button><div id="publicProfileContent"></div></section></div>
-<div id="aboutModal" class="modal-backdrop hidden"><section class="info-modal"><button class="modal-close" data-close="aboutModal">×</button><div class="developer-title">DEVELOPER MURAD-XD</div><h2>ARENA FF TOUR</h2><p>Built for the competitive Free Fire community. Discover tournaments, register with your team, follow room updates and track verified results in one place.</p><h3>PLAYER FEATURES</h3><p>Tournament registration · Wallet & deposits · Match history · Verified player statistics · Private messages · Community group · Arena staff support.</p><h3>FAIR-PLAY PROMISE</h3><p>Compete with respect. Protect your account. Never share passwords, OTPs or payment PINs. Contact Arena staff if you need assistance.</p><p class="closing-line">COMPETE WITH RESPECT. PLAY FAIR. RISE TOGETHER.</p></section></div>
-<div id="privacyModal" class="modal-backdrop hidden"><section class="info-modal"><button class="modal-close" data-close="privacyModal">×</button><span class="eyebrow">ARENA FF TOUR</span><h2>PRIVACY POLICY & TERMS</h2><h3>1. INFORMATION WE USE</h3><p>When you use ARENA FF TOUR, the app may process your Google account identity (such as account email, display name and profile photo), information you enter in your profile (Free Fire UID, in-game name and phone number), tournament registrations, match results, wallet balances, deposit and withdrawal details, support requests, notifications and app messages.</p><h3>2. PAYMENTS AND TRANSACTION RECORDS</h3><p>The app records payment method, amount, sender or receiver number, transaction reference, review status and related proof image when you submit a deposit or withdrawal request. Payments are reviewed manually. Never share your bKash, Nagad or Rocket PIN, password, OTP or Google password in the app or in chat.</p><h3>3. CHAT, PHOTOS AND PUBLIC VISIBILITY</h3><p>Messages and photos sent to the Community Chat can be viewed by other eligible group members. Private Support Chat messages are available to the player and authorized Arena staff. Do not post passwords, OTPs, payment PINs or other sensitive information. Profile name and photo may appear beside your messages.</p><h3>4. SERVICE PROVIDERS</h3><p>The app uses Google Firebase Authentication and Firestore for account and app data, Firebase Cloud Messaging for notifications, Cloudinary for uploaded images, and a Cloudflare Worker for supported backend operations. These providers process information as needed to provide their services and under their own terms and privacy documentation.</p><h3>5. HOW INFORMATION IS USED</h3><p>Information is used to authenticate accounts, maintain player profiles, operate tournaments, verify entries and transactions, calculate wallet activity, deliver notifications, provide support, prevent abuse and protect the service. We do not sell personal information as a source of advertising revenue.</p><h3>6. STORAGE, SECURITY AND RETENTION</h3><p>We use access controls and service security features intended to protect account and tournament data. No internet service can guarantee absolute security. Records may be retained while needed for tournament operations, payment review, dispute handling, security and applicable legal obligations. Contact support to request review of an account-data concern.</p><h3>7. USER RESPONSIBILITIES</h3><p>Provide accurate account and game details. Keep your Google account secure. Do not cheat, exploit bugs, impersonate another player, submit false payment information, harass users, abuse chat or attempt unauthorized access. Tournament entry, room access, results and payouts are subject to verification and the published event rules.</p><h3>8. FAIR PLAY, MODERATION AND ENFORCEMENT</h3><p>Arena staff may review reports and transaction evidence, moderate chat, reject invalid entries, restrict accounts for suspected abuse and correct verified operational errors. Where practical, users can contact support to request clarification or dispute a decision.</p><h3>9. CHANGES AND CONTACT</h3><p>This policy may be updated when app features, data practices or legal requirements change. A material policy-version update may require you to review and accept the new version before continuing. For privacy questions or data concerns, contact fftournamentapk@gmail.com.</p><h3>10. ACCEPTANCE</h3><p>By selecting Agree & Continue, you confirm that you have read and accepted this Privacy Policy, Terms & Conditions and Tournament Rules. Your account ID, accepted policy version and server-recorded acceptance time are stored to maintain an agreement record.</p><p>Policy version: 2026-12-04-v1</p></section></div>
-<div id="toast" class="toast"></div>
-<script type="module" src="app.js"></script>
-</body></html>
+  <main class="card">
+    <div class="crown">👑</div>
+    <div class="logo" aria-label="FF Tournament logo"><span>FF<br>TOUR</span></div>
+    <h1>FF TOURNAMENT</h1>
+    <p class="sub">Official APK Download</p>
+    <div class="line"></div>
+    <span class="version">LATEST VERSION · V1.0</span>
+    <div class="info"><span>Application</span><strong>FF TOURNAMENT</strong></div>
+    <div class="info"><span>File size</span><strong>28.6 MB</strong></div>
+    <div class="info"><span>Release</span><strong>V1.0</strong></div>
+    <a class="download" href="https://github.com/ALONE-MURAD/xd-arena-tour/">⬇ DOWNLOAD APK</a>
+    <p class="safe">You will be redirected to the official GitHub release download.</p>
+    <div class="checksum">
+      <b>SHA-256 CHECKSUM</b>
+      <code>f1aa24ddd1255ccc77da01e24b71a069d73229ffdbb3412b2899ac81d7062f1b</code>
+    </div>
+    <footer>DEVELOPER <strong> MURAD-XD </strong></footer>
+  </main>
+</body>
+</html>
