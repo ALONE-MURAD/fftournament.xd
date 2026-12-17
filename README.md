@@ -1,53 +1,56 @@
 # ARENA FF TOUR BD — Web App
 
-Static Cloudflare Pages frontend for the existing ARENA FF TOUR Firebase project. This project is separate from the Android source repository.
+This folder contains the static Web App frontend for `ALONE-MURAD/fftournament.xd`. It is a browser implementation aligned to the Android source in `ALONE-MURAD/xd-arena-tour`; it does not modify or replace the Android project.
 
-## Architecture
+## Shared backend
 
-- Firebase Authentication: Google sign-in, same Firebase UID as Android.
-- Cloud Firestore: existing ARENA FF TOUR collections and security rules.
-- Cloudflare Worker: `https://arena-ff-tour-worker.fftournamentapk.workers.dev` for tournament joins, withdrawal requests, Cloudinary signing, moderator queues and staff reviews.
-- APK download popup: retained and shown on every fresh page visit; points to the existing Android GitHub Release.
-- No Firebase service-account JSON, Cloudinary API secret, or Worker secret is shipped to the browser.
+- Firebase project: `gen-lang-client-0635818700`
+- Firebase Auth: Google sign-in
+- Firestore database: `ai-studio-android-arenafft-2da39c94-61ea-48fc-942c-dd554f8df30f`
+- Existing Cloudflare Worker: `https://arena-ff-tour-worker.fftournamentapk.workers.dev`
+- Android source logo: `assets/arena-logo.png` (copied from `app/src/main/res/drawable/arena_app_logo.png`)
 
-## Cloudflare Pages settings
+The Web App uses the same Firebase Auth UID and named Firestore database as Android. Payment review, tournament joining, withdrawals, wallet adjustments, and prize payouts continue to use the existing Cloudflare Worker. Worker secrets are not stored in this frontend.
 
-Connect repository `ALONE-MURAD/fftournament.xd` to Cloudflare Pages:
+## Included player screens
 
-- Production branch: `main`
-- Framework preset: `None`
-- Build command: leave blank
-- Build output directory: `/` (repository root)
-- Root directory: `/`
+- Native-aligned Google sign-in screen and legal acceptance
+- Arena home, banners, notices and featured tournaments
+- Tournament directory, details, roster, team selection and room credential release
+- Player profile, profile editing and public player profile
+- Wallet: deposit, withdrawal and transaction ledger
+- Public match history and personal tournament history
+- Notifications and mark-all-read
+- Messages Inbox: player search, private chat, Arena group chat and staff support
 
-The site is plain static HTML/CSS/ES modules; no npm build step is required.
+## Included staff portal
 
-## Firebase Authorized Domain
+- Tournament creation and tournament roster/room management
+- Registration, deposit and withdrawal review queues
+- Result publication with verified roster validation and optional result proof
+- Prize payout through the existing Worker endpoint
+- Super Admin player status, wallet adjustment, moderator permissions, app settings, banners and announcements
+- Staff support inbox and audit history
 
-After Cloudflare assigns the free `*.pages.dev` URL:
+## Deploy on Cloudflare Pages
 
-1. Open Firebase Console → Authentication → Settings → Authorized domains.
-2. Add the exact Pages hostname (for example, `your-project.pages.dev`; do not include `https://` or a path).
-3. Keep Google as the enabled sign-in provider.
+No build step or package installation is required. Set the Cloudflare Pages build command to empty and the output directory to `/` (repository root). Push the contents of this folder to the `main` branch of `ALONE-MURAD/fftournament.xd`; the existing Pages integration will deploy the static files.
 
-The Firebase web API key in `app.js` is a public client identifier. Do not add private credentials to this repository.
+For a local preview, serve this directory with any static HTTP server. Do not open `index.html` as a `file://` URL because Firebase modules require an HTTP(S) origin.
 
-## Current implemented workflows
+## Firebase setup checks
 
-- Google authentication and current policy acceptance (`2026-12-04-v1`).
-- Shared user profile and player statistics.
-- Published tournament discovery and Worker-backed registration.
-- Wallet balance and ledger; signed Cloudinary proof upload and duplicate-transaction-protected manual deposit submission.
-- Worker-backed withdrawal submission.
-- Match history, notifications and mark-all-read.
-- Private player messaging, community group chat and Arena support thread.
-- Moderator/Super Admin tournament creation, queue retrieval and Worker-backed deposit, withdrawal, registration reviews and published-prize payout.
-- Always-on-per-visit Android APK download popup.
+1. Keep Google as an enabled Firebase Authentication provider.
+2. Add the Cloudflare Pages hostname and any production custom domain to Firebase Authentication → Settings → Authorized domains.
+3. Keep the Android and Web App pointed at the named Firestore database listed above.
+4. Keep the existing Firestore rules and Cloudflare Worker deployment in place. This frontend change does not require a Firestore rules deployment by itself.
 
-## Important verification notes
+## Files
 
-- The Worker source in the supplied Android source archive does not implement `/api/player/public-statistics`, although the Android `WorkerApiClient` calls it. This web frontend does not depend on that missing route.
-- Result publishing / winner selection is intentionally not implemented in this first web build; the existing Android result flow is sensitive and the supplied Worker has no result-publish route. Prize payout is available only for tournaments whose results are already published by the trusted existing flow.
-- The live Worker health endpoint and live Firebase/Cloudflare Pages deployment have not been verified from this source package. After deployment, check `https://arena-ff-tour-worker.fftournamentapk.workers.dev/health` and test sign-in, profile, deposit, join, wallet and chat using a normal player account and the authorized staff account.
-- Firestore composite indexes may be requested by Firebase for some filtered/sorted views. If Firebase returns an index-creation link, create only the index it specifies.
-- This source does not modify `ALONE-MURAD/xd-arena-tour` or its Android build.
+- `index.html` — app shell, login, navigation, modals
+- `styles.css` — responsive app UI
+- `app.js` — Firebase integration, player workflows and staff workflows
+- `assets/arena-logo.png` — original Android app logo
+- `assets/esports-hero.jpg` — fallback hero artwork
+
+The Firebase web API key in `app.js` is a public client configuration value. Do not place service-account credentials, Cloudinary secrets, Worker secrets or private keys in this repository.

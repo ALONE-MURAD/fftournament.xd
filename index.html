@@ -1,28 +1,79 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080914"><meta name="google-site-verification" content="W6a0PJoonULhgkPUymldPhJBGOa6AlUqXZQQPzjueog">
-<title>ARENA FF TOUR BD — Web Arena</title>
-<meta name="description" content="ARENA FF TOUR BD — Free Fire tournaments, player profiles, wallet and match results.">
-<link rel="canonical" href="https://alone-murad.github.io/fftournament.xd/">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070713">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="google-site-verification" content="W6a0PJoonULhgkPUymldPhJBGOa6AlUqXZQQPzjueog">
+<title>ARENA FF TOUR BD</title>
+<meta name="description" content="ARENA FF TOUR BD — Free Fire tournaments, player profiles, wallet, verified match history and messages.">
+<link rel="canonical" href="https://arena-ff-tour-bd.pages.dev/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/arena-logo.png">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
-<header class="topbar"><a class="brand" href="#home"><img src="assets/arena-logo.png" alt="ARENA logo"><span><b>ARENA FF TOUR</b><small>BD · WEB ARENA</small></span></a><div class="top-actions"><span id="connection" class="connection"><i></i> CONNECTING</span><button id="loginBtn" class="btn btn-gold">Sign in with Google</button><button id="userMenuBtn" class="avatar-btn hidden" aria-label="Account"><img id="topAvatar" src="assets/arena-logo.png" alt=""></button></div></header>
+<header id="appTopbar" class="app-topbar hidden">
+  <a class="brand" id="brandHome" href="#" aria-label="ARENA FF TOUR home"><img src="assets/arena-logo.png" alt="ARENA FF TOUR official logo"><span><b>ARENA FF TOUR</b><small>BD · COMPETITIVE ARENA</small></span></a>
+  <div class="top-actions"><span id="connection" class="connection"><i></i> CONNECTING</span><button id="userMenuBtn" class="avatar-btn" aria-label="Account"><img id="topAvatar" src="assets/arena-logo.png" alt=""></button><button id="moreMenuBtn" class="more-trigger" aria-label="More options" aria-expanded="false"><span></span><span></span><span></span></button></div>
+  <div id="moreMenu" class="more-menu hidden">
+    <button data-go="notifications"><span class="menu-icon green">♢</span><span>Notifications <small id="menuNotifCount"></small></span></button>
+    <button data-go="inbox"><span class="menu-icon green">✉</span><span>Contact with friends</span></button>
+    <a id="telegramLink" class="hidden" href="#" target="_blank" rel="noopener"><span class="menu-icon gold">➤</span><span>Join our Telegram group</span></a>
+    <a id="whatsappLink" class="hidden" href="#" target="_blank" rel="noopener"><span class="menu-icon gold">◉</span><span>Join our WhatsApp group</span></a>
+    <button id="openPrivacy"><span class="menu-icon green">◇</span><span>Privacy & Policy</span></button>
+    <button id="openAbout"><span class="menu-icon green">ⓘ</span><span>About</span></button>
+    <button id="staffPortalMenu" class="hidden" data-go="operations"><span class="menu-icon purple">✥</span><span>Staff Portal</span></button>
+    <div class="menu-divider"></div><button id="logoutBtn" class="menu-logout"><span class="menu-icon red">↪</span><span>Sign out</span></button>
+  </div>
+</header>
+
 <main id="appShell" class="shell">
-<section id="welcome" class="welcome hero-panel"><div class="hero-copy"><span class="eyebrow">THE COMPETITIVE ARENA</span><h1>PLAY. COMPETE.<br><em>CLAIM THE CROWN.</em></h1><p>One arena for tournaments, players, match history and rewards. Sign in with the same Google account used in the Android app.</p><button class="btn btn-gold" id="heroLogin">Continue with Google <span>↗</span></button></div><div class="hero-art"><img src="assets/esports-hero.jpg" alt="Esports arena artwork"><div class="hero-stamp">ARENA<br><strong>FF TOUR</strong><small>BANGLADESH</small></div></div></section>
-<section id="workspace" class="workspace hidden">
-<aside class="sidebar"><div class="side-user"><img id="sideAvatar" src="assets/arena-logo.png" alt=""><div><b id="sideName">Arena Player</b><small id="sideRole">PLAYER ACCOUNT</small></div></div><nav id="mainNav"><button class="nav-item active" data-view="overview"><span>◈</span> Overview</button><button class="nav-item" data-view="tournaments"><span>⚔</span> Tournaments</button><button class="nav-item" data-view="profile"><span>◎</span> My Profile</button><button class="nav-item" data-view="wallet"><span>◉</span> Wallet & Ledger</button><button class="nav-item" data-view="history"><span>⌁</span> Match History</button><button class="nav-item" data-view="notifications"><span>♢</span> Notifications <i id="notifCount" class="nav-count hidden">0</i></button><button class="nav-item" data-view="inbox"><span>✉</span> Messages Inbox</button><button class="nav-item" data-view="community"><span>✧</span> Community Chat</button><button class="nav-item" data-view="support"><span>◌</span> Arena Support</button><button class="nav-item admin-nav hidden" data-view="operations"><span>✥</span> Operations</button></nav><button id="logoutBtn" class="logout">↪ Sign out</button></aside>
-<div class="content"><div class="content-head"><div><span class="eyebrow" id="viewEyebrow">COMMAND CENTER</span><h2 id="viewTitle">Overview</h2></div><div class="head-meta"><span id="localDate"></span><span class="live-pill"><i></i> LIVE SYSTEM</span></div></div><div id="notice" class="notice hidden"></div><div id="viewContent"></div></div>
-</section>
+  <section id="welcome" class="auth-screen">
+    <div class="auth-logo-wrap"><img class="auth-logo" src="assets/arena-logo.png" alt="ARENA FF TOUR official app logo"></div>
+    <div class="auth-copy"><span class="eyebrow">WELCOME TO</span><h1>ARENA FF TOUR</h1><p>Join tournaments, compete with players, track your performance and win rewards. Your gaming journey starts here.</p></div>
+    <button id="googleLogin" class="google-login"><span class="google-g">G</span><span>SIGN IN WITH GOOGLE</span><span class="login-arrow">↗</span></button>
+    <p class="auth-footnote">Secure sign-in · Your Android player account is shared with this Web App.</p>
+    <div id="authError" class="auth-error hidden"></div>
+  </section>
+
+  <section id="workspace" class="workspace hidden">
+    <aside class="sidebar">
+      <div class="side-user"><img id="sideAvatar" src="assets/arena-logo.png" alt=""><div><b id="sideName">Arena Player</b><small id="sideRole">PLAYER ACCOUNT</small></div></div>
+      <nav id="mainNav">
+        <button class="nav-item active" data-view="overview"><span>◈</span> Arena</button>
+        <button class="nav-item" data-view="wallet"><span>◉</span> Wallet</button>
+        <button class="nav-item" data-view="history"><span>⌁</span> Matches</button>
+        <button class="nav-item messages-nav" data-view="inbox"><span>✉</span> Messages <i id="notifCount" class="nav-count hidden">0</i></button>
+        <button class="nav-item" data-view="profile"><span>◎</span> Profile</button>
+      </nav>
+      <div class="sidebar-bottom"><span class="side-status"><i></i> LIVE SYSTEM</span><small>DEVELOPED BY <b>MURAD-XD</b></small></div>
+    </aside>
+    <section class="content-wrap">
+      <div class="content-head"><div><span class="eyebrow" id="viewEyebrow">COMMAND CENTER</span><h2 id="viewTitle">Arena</h2></div><div class="head-meta"><span id="localDate"></span><span class="live-pill"><i></i> ONLINE</span></div></div>
+      <div id="notice" class="notice hidden"></div>
+      <div id="viewContent"></div>
+    </section>
+  </section>
 </main>
-<footer class="footer"><span>© 2026 ARENA FF TOUR BD</span><span>DEVELOPED BY <b>MURAD-XD</b></span><a href="#download" id="footerDownload">GET ANDROID APP ↗</a></footer>
-<div id="downloadModal" class="modal-backdrop"><section class="download-modal"><button id="closeDownload" class="modal-close" aria-label="Close">×</button><div class="modal-logo"><img src="assets/arena-logo.png" alt=""></div><span class="eyebrow">ANDROID EXPERIENCE</span><h2>DOWNLOAD OUR<br><em>APP NOW</em></h2><p>Get the full ARENA FF TOUR experience on Android.</p><a class="btn btn-gold full" href="https://github.com/ALONE-MURAD/xd-arena-tour/releases/download/arenafftour.live/ARENA-FF-TOUR-debug.apk">⬇ DOWNLOAD APK</a><small>Official APK · GitHub Release</small></section></div>
-<div id="legalModal" class="modal-backdrop hidden"><section class="legal-modal"><span class="eyebrow">ACCOUNT ACTIVATION</span><h2>Privacy & Terms</h2><p>To use ARENA FF TOUR, accept the current Privacy Policy & Terms (2026-12-04-v1). Your web account uses the same Firebase identity and player data as the Android app.</p><div class="legal-scroll"><b>Account & security</b><p>Keep your Google account secure. Your Firebase UID identifies your player account. Do not share login credentials.</p><b>Tournaments & wallet</b><p>Entry fees, deposits, withdrawals and prizes are recorded in the official ARENA ledger. Never submit false payment information. Wallet changes are handled by authorized server workflows.</p><b>Community & privacy</b><p>Use respectful language. Do not share personal or harmful content. Private conversations are accessible only to their participants and authorized support staff.</p></div><label class="accept-line"><input id="acceptPolicy" type="checkbox"> I have read and accept the Privacy Policy & Terms.</label><button id="acceptLegal" class="btn btn-gold full" disabled>ACCEPT & CONTINUE</button></section></div>
+
+<footer id="siteFooter" class="footer"><span>© 2026 ARENA FF TOUR BD</span><span>DEVELOPED BY <b>MURAD-XD</b></span><a href="https://github.com/ALONE-MURAD/xd-arena-tour/releases/download/arenafftour.live/ARENA-FF-TOUR-debug.apk" target="_blank" rel="noopener">GET ANDROID APP ↗</a></footer>
+
+<div id="downloadModal" class="modal-backdrop hidden"><section class="download-modal"><button id="closeDownload" class="modal-close" aria-label="Close">×</button><img class="modal-logo-img" src="assets/arena-logo.png" alt="ARENA FF TOUR logo"><span class="eyebrow">ANDROID EXPERIENCE</span><h2>GET THE OFFICIAL<br><em>ANDROID APP</em></h2><p>Use the Android app for the full native experience.</p><a class="btn btn-gold full" href="https://github.com/ALONE-MURAD/xd-arena-tour/releases/download/arenafftour.live/ARENA-FF-TOUR-debug.apk">⬇ DOWNLOAD APK</a><small>Official ARENA FF TOUR release</small></section></div>
+
+<div id="legalModal" class="modal-backdrop hidden"><section class="legal-modal"><span class="eyebrow">ACCOUNT ACTIVATION</span><h2>Privacy & Terms</h2><p>Review and accept the current ARENA FF TOUR Privacy Policy & Terms to continue.</p><div class="legal-scroll"><b>1. ACCOUNT & SECURITY</b><p>Your Google account and Firebase UID identify your player account. Keep your account secure and never share passwords, OTPs or payment PINs.</p><b>2. TOURNAMENTS</b><p>Registrations, entry fees, room access, results and prize payments are subject to organizer verification and the published tournament rules.</p><b>3. WALLET & PAYMENTS</b><p>Deposits and withdrawals are manually reviewed. Submit accurate transaction information. Wallet changes are recorded in the official ledger.</p><b>4. PRIVACY & MESSAGES</b><p>Profile, tournament and payment data are used to operate the service. Private conversations are restricted to participants and authorized staff. Support messages may be reviewed by Arena staff.</p><b>5. FAIR PLAY</b><p>Cheating, impersonation, false payment claims, harassment, exploitation of bugs and unauthorized access may result in restrictions or account suspension.</p><b>6. CONTACT</b><p>For privacy questions or account concerns, contact fftournamentapk@gmail.com.</p><b>7. ACCEPTANCE</b><p>By continuing, you accept the Privacy Policy, Terms & Conditions and Tournament Rules. Your accepted policy version and timestamp are recorded.</p></div><label class="accept-line"><input id="acceptPolicy" type="checkbox"> I have read and accept the Privacy Policy & Terms.</label><button id="acceptLegal" class="btn btn-gold full" disabled>AGREE & CONTINUE</button></section></div>
+
+<div id="joinModal" class="modal-backdrop hidden"><section class="join-modal"><button id="closeJoin" class="modal-close" aria-label="Close">×</button><span class="eyebrow">TOURNAMENT REGISTRATION</span><h2 id="joinTitle">Join Arena</h2><p id="joinMeta" class="muted"></p><form id="joinForm"><div class="field"><label>FREE FIRE UID</label><input name="freeFireUid" id="joinUid" maxlength="32" required></div><div class="field"><label>IN-GAME NAME</label><input name="freeFireIgn" id="joinIgn" maxlength="40" required></div><div id="joinTeamField" class="field hidden"><label>CHOOSE TEAM</label><select name="teamNumber"><option value="1">TEAM 1</option><option value="2">TEAM 2</option></select></div><button class="btn btn-gold full">CONFIRM JOIN</button></form></section></div>
+
+<div id="tourDetailModal" class="modal-backdrop hidden"><section class="join-modal tour-detail-modal"><button id="closeTourDetail" class="modal-close" aria-label="Close">×</button><div id="tourDetailContent"></div></section></div>
+<div id="publicProfileModal" class="modal-backdrop hidden"><section class="info-modal"><button class="modal-close" data-close="publicProfileModal">×</button><div id="publicProfileContent"></div></section></div>
+<div id="aboutModal" class="modal-backdrop hidden"><section class="info-modal"><button class="modal-close" data-close="aboutModal">×</button><div class="developer-title">DEVELOPER MURAD-XD</div><h2>ARENA FF TOUR</h2><p>Built for the competitive Free Fire community. Discover tournaments, register with your team, follow room updates and track verified results in one place.</p><h3>PLAYER FEATURES</h3><p>Tournament registration · Wallet & deposits · Match history · Verified player statistics · Private messages · Community group · Arena staff support.</p><h3>FAIR-PLAY PROMISE</h3><p>Compete with respect. Protect your account. Never share passwords, OTPs or payment PINs. Contact Arena staff if you need assistance.</p><p class="closing-line">COMPETE WITH RESPECT. PLAY FAIR. RISE TOGETHER.</p></section></div>
+<div id="privacyModal" class="modal-backdrop hidden"><section class="info-modal"><button class="modal-close" data-close="privacyModal">×</button><span class="eyebrow">ARENA FF TOUR</span><h2>PRIVACY & POLICY</h2><p>ARENA FF TOUR uses your Google identity and Firebase UID to maintain your player profile, tournament registrations, wallet records, match history and messages.</p><h3>DATA USE</h3><p>Account and game details are used for tournament operations, verification, wallet processing, support and security. Payment proof is reviewed by authorized staff.</p><h3>YOUR RESPONSIBILITIES</h3><p>Provide accurate information, protect your credentials and follow fair-play rules. Contact fftournamentapk@gmail.com for privacy concerns or account-data requests.</p><p>Policy version: 2026-12-04-v1</p></section></div>
 <div id="toast" class="toast"></div>
 <script type="module" src="app.js"></script>
 </body></html>
