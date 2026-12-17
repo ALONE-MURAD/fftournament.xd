@@ -5,7 +5,8 @@ import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, getDocs, quer
 const firebaseConfig={apiKey:'AIzaSyD_HXVPQpuLqBcI__r4MNJPBCzuUfy3Fvg',authDomain:'gen-lang-client-0635818700.firebaseapp.com',projectId:'gen-lang-client-0635818700',storageBucket:'gen-lang-client-0635818700.firebasestorage.app',messagingSenderId:'926494664513',appId:'1:926494664513:web:fe5fa892a88caedc8263c0'};
 const WORKER='https://arena-ff-tour-worker.fftournamentapk.workers.dev';
 const POLICY='2026-12-04-v1';
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),provider=new GoogleAuthProvider();
+const FIRESTORE_DATABASE_ID='ai-studio-android-arenafft-2da39c94-61ea-48fc-942c-dd554f8df30f';
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app,FIRESTORE_DATABASE_ID),provider=new GoogleAuthProvider();
 const $=id=>document.getElementById(id);let currentUser=null,profile=null,moderator=null,isAdmin=false,unsubs=[],currentView='overview',tournaments=[],notifications=[],toastTimer,activeConversation=null;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>'৳'+Number(n||0).toLocaleString('en-BD',{maximumFractionDigits:2});
@@ -18,7 +19,22 @@ async function api(path,payload={},method='POST'){const token=await currentUser.
 function stopListeners(){unsubs.forEach(u=>u());unsubs=[]}
 async function ensureProfile(user){const uref=doc(db,'users',user.uid),snap=await getDoc(uref);if(!snap.exists()){await setDoc(uref,{userId:user.uid,email:user.email||'',displayName:user.displayName||'Arena Player',freeFireUid:'',freeFireIgn:'',phone:'',photoUrl:user.photoURL||'',walletBalance:0,reservedBalance:0,totalDeposited:0,totalWithdrawn:0,totalWinnings:0,totalMatches:0,verifiedWins:0,playerLevel:0,vipLevel:0,lastMatchTournamentId:'',lastWinTournamentId:'',accountStatus:'ACTIVE',referralCode:'FF'+user.uid.slice(0,6).toUpperCase(),createdAt:serverTimestamp(),updatedAt:serverTimestamp()});}profile=(await getDoc(uref)).data();}
 async function acceptPolicyIfNeeded(){const ref=doc(db,'legalAcceptances',currentUser.uid),s=await getDoc(ref);if(s.exists()&&s.data().acceptedVersion===POLICY)return true;$('legalModal').classList.remove('hidden');return false}
-async function completeLogin(){if(!currentUser)return;await acceptPolicyIfNeeded();if(!$('legalModal').classList.contains('hidden'))return;await ensureProfile(currentUser);await activateWorkspace()}
+async function completeLogin(){
+  if(!currentUser)return;
+  let phase='Checking legal policy';
+  try {
+    const accepted=await acceptPolicyIfNeeded();
+    if(!accepted)return;
+    phase='Loading player profile';
+    await ensureProfile(currentUser);
+    if(!profile)throw new Error('Player profile could not be loaded.');
+    phase='Opening account workspace';
+    await activateWorkspace();
+  } catch(e) {
+    console.error('[ARENA LOGIN]',phase,e);
+    throw new Error(phase+': '+(e?.code ? e.code+' — ' : '')+(e?.message||String(e)));
+  }
+}
 $('acceptPolicy').addEventListener('change',e=>$('acceptLegal').disabled=!e.target.checked);
 $('acceptLegal').addEventListener('click',async()=>{try{setLoading($('acceptLegal'),true,'Saving…');await setDoc(doc(db,'legalAcceptances',currentUser.uid),{uid:currentUser.uid,acceptedVersion:POLICY,acceptedAt:serverTimestamp(),policyTitle:'ARENA FF TOUR Privacy Policy & Terms'});$('legalModal').classList.add('hidden');await ensureProfile(currentUser);await activateWorkspace()}catch(e){showToast(e.message)}finally{setLoading($('acceptLegal'),false)}});
 async function login(){try{await signInWithPopup(auth,provider)}catch(e){showToast(e.code==='auth/popup-closed-by-user'?'Sign-in window was closed.':e.message)}}
@@ -26,7 +42,36 @@ $('loginBtn').onclick=login;$('heroLogin').onclick=login;$('logoutBtn').onclick=
 $('closeDownload').onclick=()=>$('downloadModal').classList.add('hidden');$('footerDownload').onclick=e=>{e.preventDefault();$('downloadModal').classList.remove('hidden')};
 $('downloadModal').addEventListener('click',e=>{if(e.target===$('downloadModal'))$('downloadModal').classList.add('hidden')});
 
-onAuthStateChanged(auth,async user=>{stopListeners();currentUser=user;if(!user){profile=null;moderator=null;$('welcome').classList.remove('hidden');$('workspace').classList.add('hidden');$('loginBtn').classList.remove('hidden');$('userMenuBtn').classList.add('hidden');$('connection').innerHTML='<i></i> SIGN IN REQUIRED';return}$('connection').innerHTML='<i></i> AUTHENTICATED';$('loginBtn').classList.add('hidden');$('userMenuBtn').classList.remove('hidden');$('topAvatar').src=user.photoURL||'assets/arena-logo.png';try{await completeLogin()}catch(e){console.error(e);notice('Account initialization failed: '+e.message)}});
+onAuthStateChanged(auth,async user=>{
+  stopListeners();
+  currentUser=user;
+  if(!user){
+    profile=null;moderator=null;
+    $('welcome').classList.remove('hidden');
+    $('workspace').classList.add('hidden');
+    $('loginBtn').classList.remove('hidden');
+    $('userMenuBtn').classList.add('hidden');
+    $('connection').innerHTML='<i></i> SIGN IN REQUIRED';
+    return;
+  }
+  $('connection').innerHTML='<i></i> AUTHENTICATED';
+  $('loginBtn').classList.add('hidden');
+  $('userMenuBtn').classList.remove('hidden');
+  $('topAvatar').src=user.photoURL||'assets/arena-logo.png';
+  try {
+    await completeLogin();
+  } catch(e) {
+    console.error('[ARENA LOGIN FAILURE]',e);
+    $('connection').innerHTML='<i></i> ACCOUNT ERROR';
+    const message='Login initialization failed: '+(e?.message||String(e));
+    if($('workspace').classList.contains('hidden')){
+      if($('toast'))showToast(message);
+      else alert(message);
+    } else {
+      notice(message);
+    }
+  }
+});
 
 async function activateWorkspace(){if(!currentUser)return;const mSnap=await getDoc(doc(db,'moderators',currentUser.uid));moderator=mSnap.exists()&&currentUser.emailVerified?mSnap.data():null;isAdmin=!!(currentUser.emailVerified&&currentUser.email?.toLowerCase()==='fftournamentapk@gmail.com');$('welcome').classList.add('hidden');$('workspace').classList.remove('hidden');$('sideName').textContent=profile.displayName||'Arena Player';$('sideRole').textContent=isAdmin?'SUPER ADMIN':moderator?.active?'MODERATOR':'PLAYER ACCOUNT';$('sideAvatar').src=profile.photoUrl||currentUser.photoURL||'assets/arena-logo.png';$('adminNav')?.classList.toggle('hidden',!isAdmin&&!moderator?.active);document.querySelector('.admin-nav').classList.toggle('hidden',!isAdmin&&!moderator?.active);$('localDate').textContent=new Date().toLocaleDateString('en-BD',{dateStyle:'medium'});subscribeCommon();openView('overview')}
 function subscribeCommon(){unsubs.push(onSnapshot(collection(db,'tournaments'),s=>{tournaments=s.docs.map(d=>({id:d.id,...d.data()})).filter(t=>t.published===true).sort((a,b)=>(a.startTimeMillis||0)-(b.startTimeMillis||0));if(currentView==='overview'||currentView==='tournaments')renderView()},e=>console.warn(e)));unsubs.push(onSnapshot(query(collection(db,'users',currentUser.uid,'notifications'),orderBy('createdAt','desc'),limit(100)),s=>{notifications=s.docs.map(d=>({id:d.id,...d.data()}));const n=notifications.filter(x=>!x.read).length;$('notifCount').textContent=n;$('notifCount').classList.toggle('hidden',!n);if(currentView==='notifications')renderView()},e=>console.warn(e)));unsubs.push(onSnapshot(doc(db,'users',currentUser.uid),s=>{if(s.exists()){profile=s.data();$('sideName').textContent=profile.displayName||'Arena Player';$('sideAvatar').src=profile.photoUrl||currentUser.photoURL||'assets/arena-logo.png';if(currentView==='overview'||currentView==='profile'||currentView==='wallet')renderView()}},e=>console.warn(e)))}
