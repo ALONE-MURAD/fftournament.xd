@@ -21,14 +21,17 @@ The Web App uses the same Firebase Auth UID and named Firestore database as Andr
 - Wallet: deposit, withdrawal and transaction ledger
 - Public match history and personal tournament history
 - Notifications and mark-all-read
-- Messages Inbox: player search, private chat, Arena group chat and staff support
+- Messages Inbox: All / Private / Groups filters, player search, private chat, Arena group chat, @mention suggestions and staff support
+- Player progression, win milestones and public profile history
 
 ## Included staff portal
 
 - Tournament creation and tournament roster/room management
 - Registration, deposit and withdrawal review queues
-- Result publication with verified roster validation and optional result proof
-- Prize payout through the existing Worker endpoint
+- Result publication with approved/verified roster validation, team-winner checks and optional result proof
+- Automatic idempotent prize payout after result publication, plus safe retry when payout is pending
+- Withdrawal payout review with Transaction ID and optional Cloudinary proof upload
+- Separate Player, Moderator and Super Admin portal views
 - Super Admin player status, wallet adjustment, moderator permissions, app settings, banners and announcements
 - Staff support inbox and audit history
 
@@ -56,18 +59,22 @@ For a local preview, serve this directory with any static HTTP server. Do not op
 The Firebase web API key in `app.js` is a public client configuration value. Do not place service-account credentials, Cloudinary secrets, Worker secrets or private keys in this repository.
 
 
-## Android APK download popup
+## Quality checks
 
-The entry popup is shown on a fresh visit after the page loads. Its Download APK action and footer APK action open the user-supplied official page:
+Run these checks from the repository root before deployment:
 
-`https://alone-murad.github.io/fftournament.xd/`
+```sh
+node --check app.js
+node quality/verify-web.mjs
+node quality/smoke-init.mjs
+```
 
-Note: this URL is a GitHub Pages web-page URL, not a direct `.apk` file URL. It will open that page; for an immediate file download, replace it with the direct APK release asset URL once the final release asset is confirmed.
+The parity checklist is in `quality/APK-WEB-PARITY-AUDIT.md`; the live client handover checklist is in `quality/CLIENT-RELEASE-CHECKLIST.md`. These static checks do not replace live Firebase/Worker testing with real player, moderator and Super Admin accounts.
 
-## Source and backend preservation
+## Browser-specific behavior
 
-- This web package is based on the existing `fftournament.xd` repository; it is not a new standalone backend or replacement service.
-- The Android repository is used only as the feature and data-model reference. No Android source files are included in this web package and no Android project file is modified.
-- Firebase Auth and Firestore use the existing Firebase project and named Firestore database configured in `app.js`.
-- Privileged operations continue to call the existing Cloudflare Worker. Worker secrets must remain in Cloudflare Worker secrets and must not be copied into the website.
-- Cloudinary uploads use the existing Worker signing endpoint; Cloudinary API secrets are not exposed in the browser.
+- The website uses the same Firebase project, named Firestore database and existing Cloudflare Worker as Android. It does not create a separate backend.
+- Browser alerts can be enabled while the site is open. Firestore uses the browser SDK memory cache as a session-only fallback; persistent browser storage is intentionally not enabled because this app handles wallet and chat data. Android background FCM delivery is not automatically equivalent to browser background push; Firebase Web Messaging requires a Web Push certificate/VAPID key and service worker.
+- The Web app tries the existing Worker first for staff payment actions. Super Admin has a narrowly scoped direct-Firestore fallback for known Worker route-unavailable responses; Moderator actions remain permission-checked by the Worker.
+- Native Android services, unrestricted storage access and OS-level intents are not available to a normal browser; the Web app uses browser-compatible alternatives.
+- Use HTTPS (Cloudflare Pages provides it) for Google sign-in, file uploads and browser notifications.
