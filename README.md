@@ -54,3 +54,20 @@ For a local preview, serve this directory with any static HTTP server. Do not op
 - `assets/esports-hero.jpg` — fallback hero artwork
 
 The Firebase web API key in `app.js` is a public client configuration value. Do not place service-account credentials, Cloudinary secrets, Worker secrets or private keys in this repository.
+
+
+## Android APK download popup
+
+The entry popup is shown on a fresh visit after the page loads. Its Download APK action and footer APK action open the user-supplied official page:
+
+`https://alone-murad.github.io/fftournament.xd/`
+
+Note: this URL is a GitHub Pages web-page URL, not a direct `.apk` file URL. It will open that page; for an immediate file download, replace it with the direct APK release asset URL once the final release asset is confirmed.
+
+## Source and backend preservation
+
+- This web package is based on the existing `fftournament.xd` repository; it is not a new standalone backend or replacement service.
+- The Android repository is used only as the feature and data-model reference. No Android source files are included in this web package and no Android project file is modified.
+- Firebase Auth and Firestore use the existing Firebase project and named Firestore database configured in `app.js`.
+- Privileged operations continue to call the existing Cloudflare Worker. Worker secrets must remain in Cloudflare Worker secrets and must not be copied into the website.
+- Cloudinary uploads use the existing Worker signing endpoint; Cloudinary API secrets are not exposed in the browser.
